@@ -12,33 +12,60 @@ places new subjects on them: periodic power, connectivity (wPLI) and permutation
 on five frequency bands, plus the aperiodic exponent and offset and the three alpha-peak
 parameters.
 
-Each measure comes in two fitted versions. The default carries no data-quality covariate
-and is calibrated for a recording whose quality is unknown. The second includes the
-proportion of retained channels as a covariate in mu and sigma; the page uses it only when
-that value is supplied, and never substitutes a default for it — plugging in the training
-median would narrow sigma without correcting the subject's own quality offset.
-
-Regional models (34 Desikan-Killiany regions × 2 hemispheres) are being refitted to the
-specification below and are not published at present.
+Regional trajectories (68 Desikan-Killiany regions) are served by the charts and the maps;
+per-region diagnostics are not shown. Column names are `<region>_<measure>`, for example
+`bankssts_lh_alpha_periodic`; the page lists them under "Available measures".
 
 Everything runs in the browser. There is no server, no external library, and **no data
 is ever uploaded** — a subject's values are read locally and discarded when the page
 closes.
 
-### Placing your own data
+### Getting the z-scores
 
-Two-column CSV, one row per measure, raw values:
+Everything is computed in your browser and downloaded from it. A file with one row per subject
+gives a **Download z-scores (CSV)** button: one row per subject, with `age`, `sex`, your
+`true`/`false` columns and one `<measure>_zscore` column per recognised measure, using the
+adjustment to your site when "Adjusted to my site" is on. The table of subjects typed under the chart has its own download.
+
+### Recalibrating to your own site
+
+The Reference block of `charts.html` ("Adjusted to my site") estimates, from the controls of your file (a `true`/`false` column such as `control`), a shift
+in mu and in log(sigma) per measure and applies it to the curves, scores and maps. The age
+curve, sex effect and shape (nu, tau) stay as published. The estimate is a maximum a
+posteriori under the SHASHo2 likelihood, shrunk toward the average site by the spread of the
+training sites, so a small control sample moves the curves little. Where the model stores no
+site spread for sigma (regional models, or a spread near zero), only mu is shifted.
+
+`tools/recalibrate_site.py` does the same offline, and can also score subjects:
 
 ```
-marker,value
-bankssts_lh_alpha_periodic,0.2919
-precuneus_rh_gamma_connectivity,0.3746
+python tools/recalibrate_site.py --controls my_controls.csv --out site_offsets.csv
+python tools/recalibrate_site.py --controls my_controls.csv --score my_subjects.csv --out site_offsets.csv
+```
+
+Input is one row per control with `age`, `sex` (M/F) and one column per measure named like
+the models, whole-brain or regional (the same format as the subjects in `charts.html`). The
+script also accepts `marker,value,age,sex`, one row per control and measure. Check `z_mean_after` (about 0) and
+`z_sd_after` (about 1) in the output. Use controls from the same acquisition and
+preprocessing as the rest of your data. A simulated example is in
+`static/examples/example_controls.csv`.
+
+### Placing your own data
+
+One CSV, one row per subject: `age`, `sex` (M/F), then one column per measure with the raw
+value, whole-brain or regional. Optional: a `true`/`false` column per diagnosis or group
+(for example `ASD`, `control`).
+
+```
+age,sex,exponent_mean,offset_mean,ASD,control
+27.3,F,1.36,-25.78,true,false
+36.5,M,0.73,-24.35,false,true
 ```
 
 Marker names are the model's own; the full list is in
 [`static/data/normative/manifest.json`](static/data/normative/manifest.json).
-Enter age and sex in the form, choose the file, and the page returns a z-score and a
-centile per measure, sorted by deviation, with the full profile downloadable as CSV.
+The page returns z-scores for every subject and measure, and draws the group maps.
+An example with 68 regions is in `static/examples/example_roi.csv`.
 
 **Your features must come from the same pipeline as the reference cohort**
 ([PPSPrep](https://github.com/ppsp-team/PPSPrep) for preprocessing,
@@ -54,19 +81,13 @@ Fitted with [PyNM](https://github.com/ppsp-team/PyNM) over R's GAMLSS, family
 
 ```
 mu    ~ ps(age) + as.factor(female_bin) + random(as.factor(Unique_Site_ID))
-sigma ~ ps(age) + as.factor(female_bin) + random(as.factor(Unique_Site_ID))
+sigma ~ age + as.factor(female_bin) + random(as.factor(Unique_Site_ID))
 nu    ~ 1
 tau   ~ 1
 ```
 
 Site is a **random** intercept, so the published curves are those of the average site and
-a new site can be placed on them. Fitted with `n.cyc = 200`; 20 of the 25 models meet the
-convergence criterion.
-
-A second set of models adds the proportion of retained channels as a parametric covariate
-in mu and sigma. Its effect is marker-dependent: negligible for beta and theta power,
-but worth up to 0.47 SD at the extremes of the quality distribution for delta connectivity
-and gamma power.
+a new site can be placed on them.
 
 Trained on participants with no diagnosis (per-model n in `manifest.json`, typically
 ~1000, age 0.5 to 66 years). A subject's standardised score is
@@ -91,7 +112,7 @@ static/data/normative/
   manifest.json                  catalogue and per-model fit diagnostics
   norm_params.csv                standardisation constants
   profile_bundle.json            all markers on a 120-point log age grid,
-                                 fetched only when a profile CSV is submitted
+                                 fetched only when a data file is loaded
 static/data/stats/               Shapiro, SMSE, MSLL, skewness, kurtosis per model
 deeg-app/tools/extract_json.py   fitted .rds models -> per-marker JSON
 deeg-app/tools/build_manifest.py JSON present -> manifest.json
@@ -104,13 +125,14 @@ blocks them.
 ## Known limitations
 
 - **Site effect.** Site is a random intercept estimated on 14 training sites, with a
-  between-site standard deviation of about **0.3 SD**. The published curves are those of
+  between-site standard deviation that depends on the measure (median **0.22 SD**, from 0.00 to 1.07 for the whole-brain measures). The published curves are those of
   the average site. A new site's own offset is not known, and that uncertainty remains on
   any new subject's centile until it is estimated from local controls.
-- **Convergence.** 13 of the 20 published models reach the GAMLSS iteration cap without
-  meeting the convergence criterion. Affected models are flagged under the chart.
+- **Convergence.** A model that does not meet the GAMLSS convergence criterion is flagged
+  under the chart.
 - **Age coverage.** Below about 2 years the models rest on a handful of participants, so
-  the confidence band widens sharply there and the amplitude is not well determined.
+  the curves are poorly determined there, and the paper's confidence interval on the
+  median widens sharply.
 - **Regional models.** Only whole-brain measures are published while the regional models
   are refitted to this specification.
 

@@ -85,9 +85,6 @@ svg{display:block;width:100%;height:auto;min-width:560px}
 .grpbody table{font-size:12px}
 #pick{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:0 0 18px}
 #pick .controls{margin:0}
-.vflag{display:inline-block;padding:7px 11px;border-radius:6px;font-size:13px;
-  border:1px solid var(--border);background:var(--surface-1);color:var(--ink-2);white-space:nowrap}
-.vflag.adj{border-color:var(--median);color:var(--median)}
 .grpbody>strong{display:block;margin-bottom:6px;font-size:13px}
 .grpbody .controls{flex-direction:row;flex-wrap:wrap;gap:12px;margin:0 0 12px}
 .grpbody select,.grpbody input{min-width:0}
@@ -167,127 +164,11 @@ th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute
     <nav class="tabs" id="tabs">
       <button data-tab="charts" class="on"><span>Brain charts</span></button>
       <button data-tab="maps"><span>Brain maps</span></button>
-      <button data-tab="demo"><span>Demographics</span></button>
     </nav>
 
-    <section class="panel" id="tab-demo" hidden>
-    <div class="subj card">
-          <strong>Dataset</strong>
-                <p class="sub" style="margin:6px 0 14px;font-size:13px">
-                  4,812 resting-state EEG recordings acquired with 128-channel EGI systems across 9 independent sites, spanning ages 5 months to 66 years.
-                </p>
-      
-                <div style="overflow-x:auto">
-                  <table class="ds">
-                    <thead>
-                      <tr>
-                        <th rowspan="2">Group</th>
-                        <th rowspan="2">N</th>
-                        <th rowspan="2">Sex (F/M)</th>
-                        <th rowspan="2">Age (mean&plusmn;SD)</th>
-                        <th colspan="9" class="has-text-centered">Dataset</th>
-                      </tr>
-                      <tr>
-                        <th>HBN</th>
-                        <th>MGF</th>
-                        <th>RDB</th>
-                        <th>Q1K</th>
-                        <th>ABCCT</th>
-                        <th>UNIGE</th>
-                        <th>CIN</th>
-                        <th>SL</th>
-                        <th>CHUV</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr><td colspan="13" class="group-header has-text-weight-semibold">Unselected / General population</td></tr>
-                      <tr><td>TD</td><td>1082</td><td>562/520</td><td>19&plusmn;16</td><td>227</td><td>279</td><td>77</td><td>160</td><td>123</td><td>112</td><td>71</td><td>14</td><td>19</td></tr>
-                      <tr><td colspan="13" class="group-header has-text-weight-semibold">Ascertained for NDDs</td></tr>
-                      <tr><td>ADHD</td><td>1766</td><td>1209/557</td><td>11&plusmn;5</td><td>1468</td><td>64</td><td>117</td><td>117</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>ASD</td><td>1309</td><td>988/321</td><td>10&plusmn;5</td><td>351</td><td>55</td><td>335</td><td>116</td><td>219</td><td>233</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>AD</td><td>904</td><td>501/403</td><td>12&plusmn;6</td><td>826</td><td>25</td><td>0</td><td>53</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>SLD</td><td>668</td><td>416/252</td><td>11&plusmn;5</td><td>603</td><td>23</td><td>0</td><td>42</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>LD</td><td>541</td><td>361/180</td><td>10&plusmn;5</td><td>320</td><td>122</td><td>0</td><td>99</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>DICCD</td><td>507</td><td>319/188</td><td>10&plusmn;3</td><td>383</td><td>3</td><td>92</td><td>28</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>ID</td><td>264</td><td>166/98</td><td>14&plusmn;11</td><td>91</td><td>107</td><td>10</td><td>42</td><td>14</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>MDD</td><td>227</td><td>111/116</td><td>14&plusmn;5</td><td>221</td><td>6</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>ED</td><td>227</td><td>168/59</td><td>9&plusmn;3</td><td>227</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>MD</td><td>223</td><td>177/46</td><td>10&plusmn;4</td><td>200</td><td>23</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>OCRD</td><td>120</td><td>65/56</td><td>12&plusmn;4</td><td>118</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td><strong>PSY</strong></td><td><strong>3329</strong></td><td><strong>2232/1097</strong></td><td><strong>11&plusmn;6</strong></td><td>2111</td><td>208</td><td>357</td><td>201</td><td>219</td><td>233</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td colspan="13" class="group-header has-text-weight-semibold">Ascertained for genetic liability</td></tr>
-                      <tr><td>FXS</td><td>70</td><td>38/32</td><td>21&plusmn;10</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>70</td><td>0</td><td>0</td></tr>
-                      <tr><td>16p DEL</td><td>61</td><td>31/30</td><td>11&plusmn;13</td><td>0</td><td>23</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>25</td><td>13</td></tr>
-                      <tr><td>SNV</td><td>34</td><td>21/13</td><td>11&plusmn;9</td><td>0</td><td>12</td><td>0</td><td>22</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                      <tr><td>16p DUP</td><td>31</td><td>23/8</td><td>12&plusmn;14</td><td>0</td><td>15</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>15</td><td>0</td></tr>
-                      <tr><td>DUP</td><td>142</td><td>89/53</td><td>16&plusmn;15</td><td>0</td><td>103</td><td>0</td><td>22</td><td>0</td><td>0</td><td>0</td><td>15</td><td>2</td></tr>
-                      <tr><td>DEL</td><td>241</td><td>120/121</td><td>14&plusmn;14</td><td>0</td><td>156</td><td>0</td><td>44</td><td>0</td><td>0</td><td>0</td><td>25</td><td>16</td></tr>
-                      <tr><td><strong>GEN</strong></td><td><strong>483</strong></td><td><strong>265/218</strong></td><td><strong>16&plusmn;14</strong></td><td>0</td><td>270</td><td>0</td><td>85</td><td>0</td><td>0</td><td>70</td><td>40</td><td>18</td></tr>
-                      <tr style="background:#eee;"><td><strong>TOTAL</strong></td><td><strong>4812</strong></td><td><strong>3014/1798</strong></td><td><strong>13&plusmn;11</strong></td><td><strong>2404</strong></td><td><strong>598</strong></td><td><strong>515</strong></td><td><strong>376</strong></td><td><strong>345</strong></td><td><strong>342</strong></td><td><strong>141</strong></td><td><strong>54</strong></td><td><strong>37</strong></td></tr>
-                    </tbody>
-                  </table>
-                </div>
-      
-                <!-- Dataset acronyms -->
-                <div style="margin-top:18px">
-                  <p class="dshead">Datasets</p>
-                  <div class="acronym-grid">
-                    <div class="acronym-item"><strong>ABCCT:</strong> Autism Biomarkers Consortium for Clinical Trials</div>
-                    <div class="acronym-item"><strong>CHUV:</strong> Centre Hospitalier Universitaire Vaudois</div>
-                    <div class="acronym-item"><strong>CIN:</strong> Cincinnati Children&rsquo;s Hospital</div>
-                    <div class="acronym-item"><strong>HBN:</strong> Healthy Brain Network</div>
-                    <div class="acronym-item"><strong>MGF:</strong> Montr&eacute;al Genetic Family</div>
-                    <div class="acronym-item"><strong>Q1K:</strong> Quebec 1000</div>
-                    <div class="acronym-item"><strong>RDB:</strong> H&ocirc;pital Robert-Debr&eacute;, Paris</div>
-                    <div class="acronym-item"><strong>SL:</strong> Simons Searchlight</div>
-                    <div class="acronym-item"><strong>UNIGE:</strong> Universit&eacute; de Gen&egrave;ve</div>
-                  </div>
-                </div>
-      
-                <!-- Diagnosis acronyms -->
-                <div style="margin-top:14px">
-                  <p class="dshead">Diagnoses</p>
-                  <div class="acronym-grid">
-                    <div class="acronym-item"><strong>AD:</strong> Anxiety Disorder</div>
-                    <div class="acronym-item"><strong>ADHD:</strong> Attention-Deficit/Hyperactivity Disorder</div>
-                    <div class="acronym-item"><strong>ASD:</strong> Autism Spectrum Disorder</div>
-                    <div class="acronym-item"><strong>DICCD:</strong> Disruptive, Impulse-Control, and Conduct Disorders</div>
-                    <div class="acronym-item"><strong>ED:</strong> Elimination Disorders</div>
-                    <div class="acronym-item"><strong>ID:</strong> Intellectual Disability</div>
-                    <div class="acronym-item"><strong>LD:</strong> Language Disorder</div>
-                    <div class="acronym-item"><strong>MD:</strong> Motor Disorders</div>
-                    <div class="acronym-item"><strong>MDD:</strong> Major Depressive Disorder</div>
-                    <div class="acronym-item"><strong>OCRD:</strong> Obsessive-Compulsive and Related Disorders</div>
-                    <div class="acronym-item"><strong>PSY:</strong> All psychiatric conditions combined</div>
-                    <div class="acronym-item"><strong>SLD:</strong> Specific Learning Disorder</div>
-                    <div class="acronym-item"><strong>TD:</strong> Typically Developing</div>
-                  </div>
-                </div>
-      
-                <!-- Genetic acronyms -->
-                <div style="margin-top:14px">
-                  <p class="dshead">Genetic variants</p>
-                  <div class="acronym-grid">
-                    <div class="acronym-item"><strong>DEL:</strong> Deletion (all)</div>
-                    <div class="acronym-item"><strong>DUP:</strong> Duplication (all)</div>
-                    <div class="acronym-item"><strong>16p DEL:</strong> 16p11.2 deletion</div>
-                    <div class="acronym-item"><strong>16p DUP:</strong> 16p11.2 duplication</div>
-                    <div class="acronym-item"><strong>FXS:</strong> Fragile X Syndrome</div>
-                    <div class="acronym-item"><strong>GEN:</strong> All genetic variants combined</div>
-                    <div class="acronym-item"><strong>SNV:</strong> Single nucleotide variant</div>
-                  </div>
-                </div>
-
-        </div>
-    </section>
 
     <section class="panel" id="tab-charts">
-      <div id="pick"><div class="controls" id="controls"></div><div class="ctl" id="variant-wrap"><label>Model</label><span id="variant" class="vflag"></span></div></div>
-      <nav class="subtabs" id="ct-tabs">
-        <button data-sub="model" class="on">Normative trajectory</button>
-        <button data-sub="raw">Paper figure (observed data)</button>
-      </nav>
-
+      <div id="pick"><div class="controls" id="controls"></div></div>
       <div class="subpanel" id="ct-model">
 
   <div class="card">
@@ -315,61 +196,19 @@ th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute
 
       </div>
 
-      <div class="subpanel" id="ct-raw" hidden>
-        <div class="card">
-          <strong>Observed data and trajectory</strong>
-          <p class="sub" style="margin:6px 0 12px;font-size:13px">
-             The figure published in the paper: every participant plotted against the
-             smoothed trajectory, in the measure's own units. Controls and clinical groups
-             are shown together, uncorrected for site.</p>
-          <img id="ct-img" alt="" style="max-width:100%;border-radius:6px">
-          <div class="qc" id="qc-raw"></div>
-          <div id="ct-empty" class="sub" style="display:none;padding:44px 24px;text-align:center;
-               background:var(--surface-2,#f5f5f4);border-radius:6px">
-            No published figure for this measure yet.</div>
-        </div>
-      </div>
     </section>
 
     <section class="panel" id="tab-maps" hidden>
-      <nav class="subtabs" id="bm-tabs">
-        <button data-bm="paper" class="on">Paper figures</button>
-        <button data-bm="own">Your own map</button>
-      </nav>
-      <div class="subpanel" id="bm-paper"><div class="card">
-      <strong>Brain map explorer</strong>
-      <p class="sub" style="margin:6px 0 14px;font-size:13px">
-         Individual-level deviations from the normative trajectories across conditions and
-         feature families. Warmer colours are positive deviations, cooler ones negative.
-         <br><span class="flag">These maps come from the regional models, which are being
-         refitted to the specification used by the charts above.</span></p>
-      <div class="controls" style="margin-bottom:14px">
-        <div class="ctl"><label>Group</label>
-          <div><button id="bm-idio" class="seg on">Idiopathic</button><button id="bm-gen" class="seg">Genetic</button></div></div>
-        <div class="ctl"><label for="bm-feat">Feature family</label>
-          <select id="bm-feat">
-            <option value="periodic">Periodic power (δ θ α β γ)</option>
-            <option value="connectivity">Connectivity (δ θ α β γ)</option>
-            <option value="entropy">Entropy (δ θ α β γ)</option>
-            <option value="aperiodic">Aperiodic (offset &amp; exponent)</option>
-          </select></div>
-      </div>
-      <figure style="margin:0">
-        <img id="bm-img" alt="" style="max-width:100%;border-radius:6px">
-        <div id="bm-empty" class="sub" style="display:none;padding:48px 24px;text-align:center;
-             background:var(--surface-2,#f5f5f5);border-radius:6px">Map not available yet.</div>
-        <figcaption id="bm-cap" class="sub" style="margin-top:10px;font-size:13px"></figcaption>
-      </figure>
-    </div>
-      </div>
-      <div class="subpanel" id="bm-own" hidden>
+      <div class="subpanel" id="bm-own">
 <div class="card">
       <strong>Build a map from your own data</strong>
       <p class="sub" style="margin:6px 0 14px;font-size:13px">
-         Drop a profile or a cohort file in the panel on the right and the page places
+         Load your file in the panel on the right and the page places
          every region on its own normative trajectory, then colours the cortex by the
          resulting z&#8209;score. A cohort is mapped group by group, as the mean deviation
-         from the normative model, with regions surviving FDR outlined.</p>
+         from the normative model, with regions surviving FDR outlined.
+         To try it, load <a href="static/examples/example_roi.csv" download>this example file</a>
+         (80 synthetic subjects, 68 regions, groups <code>ASD</code> and <code>control</code>).</p>
       <div class="controls" style="margin-bottom:14px">
         <div class="ctl"><label for="bo-fam">Measure</label><select id="bo-fam"></select></div>
         <div class="ctl" id="bo-bwrap"><label for="bo-band">Band</label><select id="bo-band"></select></div>
@@ -395,33 +234,25 @@ th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute
   <aside class="side right">
     <div class="sidehead">Your data</div>
 <details class="grp" open>
-      <summary>Subject and files</summary>
+      <summary>1 · Your file</summary>
       <div class="grpbody">
-        <strong>Subject</strong>
-              <p class="sub" style="margin:6px 0 10px;font-size:13px">
-                 Only needed for a single-subject profile. A cohort file carries its own
-                 age and sex per subject.</p>
-              <div class="controls" style="margin-bottom:0">
-                <div class="ctl"><label for="p-age">Age (years)</label>
-                  <input id="p-age" type="number" step="0.1" min="0" placeholder="12.4"></div>
-                <div class="ctl"><label for="p-sex">Sex</label>
-                  <select id="p-sex"><option value="m">Male</option><option value="f">Female</option></select></div>
-                <div class="ctl"><label for="p-qc">Good channels (0–1, optional)</label>
-                  <input id="p-qc" type="number" step="0.01" min="0" max="1" placeholder="e.g. 0.62"></div>
-              </div>
+        <p class="sub" style="margin:0 0 12px;font-size:13px">
+           The model uses three things per subject: <b>age</b> (years), <b>sex</b> (M/F) and the
+           <b>raw value</b> of each measure. Nothing else is needed.</p>
         <strong>Data file</strong>
-            <p class="sub" style="margin:6px 0 10px;font-size:13px">
-               Two shapes are accepted and the page tells them apart on its own.
-               <br><b>One subject:</b> two columns, <code>marker,value</code>, one row per measure,
-               raw values. The age and sex above are then used.
-               <br><b>A whole cohort:</b> one row per subject, with an <code>age</code> column and a
-               sex column (<code>sex</code> in M/F, or <code>female_bin</code>); <code>ratio_ch_good</code>
-               is used when present, and any <code>true</code>/<code>false</code> column becomes a
-               diagnosis group.
-               <br>In both cases the measure columns carry the model's own names, for instance
-               <code>bankssts_lh_alpha_periodic</code> or <code>connectivity_alpha_mean</code>.
-               <a href="static/data/normative/norm_params.csv" download>Full list of measures</a>.
-               The file stays in your browser.</p>
+        <p class="sub" style="margin:6px 0 8px;font-size:13px">
+           One row per subject: <code>age</code>, <code>sex</code>, then one column per measure.
+           Optional: a <code>true</code>/<code>false</code> column per diagnosis or group
+           (for example <code>ASD</code>, <code>control</code>) to colour the subjects and pick a
+           control group for calibration.</p>
+<pre style="margin:0 0 10px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;overflow-x:auto">age,sex,exponent_mean,offset_mean,ASD,control
+27.3,F,1.36,-25.78,true,false
+36.5,M,0.73,-24.35,false,true</pre>
+        <p class="sub" style="margin:0 0 10px;font-size:13px">
+           <a href="static/examples/example_roi.csv" download>Example file</a>
+           (80 subjects, 68 regions, groups <code>ASD</code> and <code>control</code>)</p>
+        <details class="meas" style="margin:0 0 10px"><summary style="cursor:pointer;font-size:13px">Available measures (<span class="meas-n">20</span>)</summary>
+          <div class="meas-list sub" style="margin:8px 0 0;font-size:12px;line-height:1.7"></div></details>
             <div class="controls" style="margin-bottom:10px">
               <div class="ctl"><label for="p-file">File</label>
                 <input id="p-file" type="file" accept=".csv,.txt"></div>
@@ -432,38 +263,41 @@ th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute
             </div>
             <div id="p-status" class="sub" style="font-size:13px;margin:0"></div>
             <div id="co-status" class="sub" style="font-size:13px;margin:0"></div>
+            <div id="co-dl" style="display:none;margin:10px 0 0"><button id="co-dlbtn">Download z-scores (CSV)</button></div>
             <div id="co-legend" class="legend" style="margin:8px 0 0"></div>
             <div id="p-out"></div>
       </div>
     </details>
-<details class="grp">
-      <summary>Calibration</summary>
+<details class="grp" open>
+      <summary>2 · Reference</summary>
       <div class="grpbody">
-        <strong>Calibrate on your own controls <span class="sub" style="font-weight:400">(optional)</span></strong>
-            <p class="sub" style="margin:6px 0 10px;font-size:13px">
-               The published curves are those of the average training site. Sites differ, so a
-               recording from a new site carries an unknown offset. Upload controls from your own
-               site and the page estimates that offset and shifts the curves accordingly.
-               If the file you dropped holds a control group, pick it below and the page uses
-               those subjects directly.
-               <br>Otherwise, a CSV with four columns, <code>marker,value,age,sex</code>, one row per control and
-               per measure. The estimate is shrunk toward zero when few controls are available, so
-               a small sample moves the curves little rather than moving them wrongly.
-               Bethlehem et al. recommend at least 100 controls for this step.</p>
-            <div class="controls" id="c-cohort" style="margin-bottom:10px;display:none">
-              <div class="ctl"><label for="c-group">Controls in the loaded file</label>
-                <select id="c-group"></select></div>
-              <div class="ctl"><label>&nbsp;</label>
-                <button id="c-run">Calibrate on this group</button></div>
-            </div>
-            <div class="controls" style="margin-bottom:10px">
-              <div class="ctl"><label for="c-file">Or a separate controls file</label>
-                <input id="c-file" type="file" accept=".csv,.txt"></div>
-              <div class="ctl"><label>&nbsp;</label>
-                <button id="c-clear" class="ghost">Clear calibration</button></div>
-            </div>
-            <div id="c-status" class="sub" style="font-size:13px;margin:0"></div>
-            <div id="c-out"></div>
+        <div><button id="ref-avg" class="seg on">Published curves</button><button id="ref-site" class="seg">Adjusted to my site</button></div>
+        <p id="ref-note" class="sub" style="margin:8px 0 8px;font-size:12px"></p>
+        <details style="margin:0 0 12px"><summary style="cursor:pointer;font-size:13px">How the adjustment works</summary>
+          <p class="sub" style="margin:8px 0 0;font-size:12px;line-height:1.55">
+             For each measure, the age curve, the sex effect and the shape of the published model are kept.
+             The page estimates two shifts on your controls, one for the level (mu) and one for the spread
+             (sigma), by maximum a posteriori under the SHASHo2 likelihood. The priors are the between-site
+             spreads of the training sites, so with few controls the shifts stay close to zero. Where the
+             model has no usable site spread for sigma (all regional measures, and a few whole-brain ones),
+             only the level is shifted. Everything runs in your browser and nothing is uploaded.</p></details>
+        <div id="ref-own" hidden>
+          <p class="sub" style="margin:0 0 10px;font-size:13px"><b>Your controls</b> are the participants of
+             your site without a diagnosis. In your file, give them a <code>true</code>/<code>false</code>
+             column such as <code>control</code> and select it below. The page shifts each curve in level
+             and spread to match them.</p>
+          <div class="controls" id="c-cohort" style="margin-bottom:10px;display:none">
+            <div class="ctl"><label for="c-group">Controls</label>
+              <select id="c-group"></select></div>
+          </div>
+          <div class="controls" style="margin-bottom:10px">
+            <div class="ctl"><button id="c-clear" class="ghost">Clear calibration</button></div>
+          </div>
+          <div id="c-status" class="sub" style="font-size:13px;margin:0"></div>
+          <div id="c-out"></div>
+          <p class="sub" style="margin:12px 0 0;font-size:12px">The same computation runs offline:
+            <a href="https://github.com/Dub21/D-EEG/blob/HEAD/tools/recalibrate_site.py" target="_blank"><code>recalibrate_site.py</code></a></p>
+        </div>
       </div>
     </details>
 <details class="grp">
@@ -489,28 +323,6 @@ const BANDLAB = {delta:"Delta 2–4 Hz", theta:"Theta 4–8 Hz", alpha:"Alpha 8�
 let MAN=null, CUR=null, SUBJ=[], NORM=null, BUNDLE=null, CAL={};
 let PROFILE=null;            // {marqueur: valeur brute} du dernier fichier depose
 let CURS=null;               // une entree par bande quand "All bands" est choisi
-
-/* ---- variante ajustee sur la qualite ----------------------------------
-   Le champ decide : vide -> modele sans covariable, calibre pour quelqu'un
-   dont on ignore la qualite. Rempli -> modele avec covariable, evalue a la
-   valeur fournie. Aucun defaut n'est injecte : une mediane par defaut
-   retrecirait sigma sans corriger l'ecart propre au sujet. */
-function userQC(){
-  const e = document.getElementById("p-qc");
-  if(!e || e.value.trim() === "") return null;
-  const v = parseFloat(e.value);
-  return (isFinite(v) && v >= 0 && v <= 1) ? v : null;
-}
-function recFor(B, marker, qc){
-  if(qc !== null && B[marker + "_qc"]) return {rec: B[marker + "_qc"], adj: true};
-  return {rec: B[marker], adj: false};
-}
-function qcShift(rec, qc){
-  if(qc === null || rec.qc_ref === undefined) return {dmu: 0, fsg: 1};
-  const d = qc - rec.qc_ref;
-  return {dmu: (rec.qc_coef_mu || 0) * d,
-          fsg: Math.exp((rec.qc_coef_sigma || 0) * d)};
-}
 
 /* ---- lois normales et SHASHo2 ---------------------------------------- */
 function erf(x){const s=x<0?-1:1;x=Math.abs(x);
@@ -576,7 +388,7 @@ function markerFor(){
     if(!RIDX.regions.includes(key)) return null;
     return {scope:"regional", region:state.region, hemi:state.hemi, type:state.type,
             band: nb ? null : state.band, fam, key,
-            marker: markerOf(fam, key), qc: f.n_qc > 0, regional: true};
+            marker: markerOf(fam, key), regional: true};
   }
   const m = MAN.models.find(x=>
     x.type===state.type && (nb || x.band===state.band) && x.scope==="global");
@@ -585,15 +397,12 @@ function markerFor(){
 
 /* Resout une entree de marqueur en objet exploitable par le dessin. */
 async function curFor(m){
-  const useQC = userQC()!==null && m.qc;
   if(m.regional){
     let B; try { B = await loadFamily(m.fam); } catch(e){ return null; }
-    const qk=m.key+"_qc";
-    const pick=(useQC&&B[qk])?qk:(B[m.key]?m.key:(B[qk]?qk:null));
-    if(!pick) return null;
-    return {...recToCur(B[pick], m.marker), marker:m.marker, meta:m};
+    if(!B[m.key]) return null;
+    return {...recToCur(B[m.key], m.marker), marker:m.marker, meta:m};
   }
-  const j=await (await fetch(DATA+m.marker+(useQC?"_qc":"")+".json")).json();
+  const j=await (await fetch(DATA+m.marker+".json",{cache:"no-cache"})).json();
   return {...j, marker:m.marker, meta:m};
 }
 
@@ -602,10 +411,9 @@ function recToCur(rec, marker){
   const n = rec.m[0].length;
   const l0 = Math.log(rec.a0), l1 = Math.log(rec.a1);
   const age = Array.from({length:n}, (_,i)=>Math.exp(l0 + (l1-l0)*i/(n-1)));
-  return {age, marker, n:null, converged:true,
+  return {age, marker, n:rec.nc!=null?rec.nc:null, converged:rec.conv!==false,
           m:{mu:rec.m[0], sigma:rec.m[1]}, f:{mu:rec.f[0], sigma:rec.f[1]},
-          nu:rec.nu, tau:rec.tau, site_sd:rec.site_sd,
-          qc_ref:rec.qc_ref, qc_coef_mu:rec.qc_coef_mu, qc_coef_sigma:rec.qc_coef_sigma};
+          nu:rec.nu, tau:rec.tau, site_sd:rec.site_sd};
 }
 function drawControls(){
   const types=typesFor();
@@ -644,9 +452,6 @@ async function load(){
       if(cur) CURS.push({band:b, cur, meta:mm});
     }
     state.band=keep; CUR=null;
-    const vf=document.getElementById("variant");
-    if(vf){ vf.textContent = userQC()!==null ? "quality-adjusted" : "unadjusted";
-            vf.classList.toggle("adj", userQC()!==null); }
     boxes.forEach(x=>x.innerHTML=`<span>${CURS.length} band(s)</span>`
       +`<span>measure <b>${LABEL[state.type]||state.type}</b></span>`
       +`<span class="softnote">one axis per band: the units are not comparable across bands</span>`);
@@ -657,42 +462,24 @@ async function load(){
   const boxes=["qc","qc-raw"].map(i=>document.getElementById(i)).filter(Boolean);
   const put=h=>boxes.forEach(b=>b.innerHTML=h);
   if(!m){CUR=null;put("<span>No model for this combination.</span>");
-         const v=document.getElementById("variant"); if(v)v.textContent="–";
          render();return;}
-  // le champ qualite decide de la variante affichee, comme pour le depot de profil
-  const useQC = userQC()!==null && m.qc;
-  let j, file;
+  let j, file, stat=m;
   if(m.regional){
     let B;
     try { B = await loadFamily(m.fam); }
     catch(e){ CUR=null; put("<span>No regional models for this measure.</span>"); render(); return; }
-    // le run sans covariable de qualite est incomplet sur certaines familles,
-    // on retombe alors sur la variante ajustee plutot que de ne rien montrer
-    const qk = m.key + "_qc";
-    const pick = (useQC && B[qk]) ? qk : (B[m.key] ? m.key : (B[qk] ? qk : null));
-    if(!pick){ CUR=null; put("<span>No model for this region.</span>"); render(); return; }
-    const rec = B[pick];
-    file = m.marker + (pick === qk ? "_qc" : "");
-    m.fellBack = pick === qk && !useQC;
-    j = recToCur(rec, m.marker);
+    if(!B[m.key]){ CUR=null; put("<span>No model for this region.</span>"); render(); return; }
+    file = m.marker;
+    j = recToCur(B[m.key], m.marker);
+    const r=B[m.key];
+    stat = {shapiro_p:r.sp, smse:r.smse, msll:r.msll, skew:r.sk, kurt:r.ku};
   } else {
-    file = m.marker + (useQC?"_qc":"");
-    j = await (await fetch(DATA+file+".json")).json();
+    file = m.marker;
+    j = await (await fetch(DATA+file+".json",{cache:"no-cache"})).json();
   }
   CUR={...j,marker:m.marker,meta:m};
   const f=(v,d=2)=>v==null?"–":(+v).toFixed(d);
-  const g=k=>m[useQC?k+"_qc":k];
-  const vf=document.getElementById("variant");
-  if(vf){
-    const shown = useQC || m.fellBack;
-    vf.textContent = shown
-      ? (m.fellBack ? "quality-adjusted (only variant)" : "quality-adjusted")
-      : (userQC()!==null ? "unadjusted (no adjusted model)" : "unadjusted");
-    vf.classList.toggle("adj", shown);
-    vf.title = useQC
-      ? "The good-channel value you entered selects the model fitted with that covariate."
-      : "Leave the good-channel field empty and the model fitted without it is used.";
-  }
+  const g=k=>stat[k];
   put(
     `<span>model <b>${file}</b></span>`+
     (j.n!=null?`<span>n controls <b>${j.n}</b></span>`:"")+
@@ -701,12 +488,7 @@ async function load(){
     `<span>MSLL <b>${f(g("msll"))}</b></span>`+
     `<span>skewness <b>${f(g("skew"))}</b></span>`+
     `<span>kurtosis <b>${f(g("kurt"))}</b></span>`+
-    `<span class="softnote">${(useQC||m.fellBack)?"quality-adjusted model"
-       :(userQC()!==null?"no quality-adjusted model for this measure":"unadjusted model")}</span>`+
-    (m.regional?`<span class="softnote">per-region diagnostics are not published</span>`:"")+
-    (m.fellBack?`<span class="softnote">no unadjusted model for this measure, showing the adjusted one</span>`:"")+
     (j.converged?"":`<span class="softnote">did not converge within the iteration cap</span>`));
-  if(typeof RAW_SUB !== "undefined" && RAW_SUB === "raw") updateRawFigure();
   render();
 }
 
@@ -722,13 +504,13 @@ function paintChart(svg, cur, geom, opts){
   const both = state.sex === "*";
   const sexes = both ? ["m","f"] : [state.sex];
   const ages=cur.age, n=ages.length;
-  const off=calOf(cur.marker);
+  const off=calOf(cur.marker), fsgc=calSg(cur.marker);
   const npc=NORM&&NORM[cur.marker];
   const toAxis=v=>npc?v*npc.std+npc.mean:v;
   const P=[0.05,0.25,0.5,0.75,0.95];
   const SET=sexes.map(sx=>{
     const g=cur[sx];
-    return {sex:sx, c:P.map(p=>ages.map((_,i)=>toAxis(shashQ(p,g.mu[i]+off,g.sigma[i],cur.nu,cur.tau))))};
+    return {sex:sx, c:P.map(p=>ages.map((_,i)=>toAxis(shashQ(p,g.mu[i]+off,g.sigma[i]*fsgc,cur.nu,cur.tau))))};
   });
   const curves=SET[0].c;
   let lo=Math.min(...SET.map(S=>Math.min(...S.c[0]))), hi=Math.max(...SET.map(S=>Math.max(...S.c[4])));
@@ -822,6 +604,7 @@ function chartLegend(){
     h += `<span><i style="background:var(--ink-2);border-radius:50%;width:9px;height:9px"></i>male</span>`
        + `<span><i style="background:var(--ink-2);width:9px;height:9px"></i>female</span>`;
   h += `<span><i style="background:var(--subject);border-radius:50%;width:10px;height:10px"></i>your subjects</span>`;
+  h += `<span class="softnote">Bands are centiles of the distribution, not a confidence interval on the median.</span>`;
   el.innerHTML = h;
 }
 
@@ -884,7 +667,7 @@ function computeSubjects(){
     const mu=g.mu[i]+t*(g.mu[i+1]-g.mu[i]), sg=g.sigma[i]+t*(g.sigma[i+1]-g.sigma[i]);
     const np=NORM&&NORM[CUR.marker];
     const v=np?(s.value-np.mean)/np.std:s.value;      // brut -> standardisé si constantes dispo
-    const z=shashZ(v,mu+calOf(CUR.marker),sg,CUR.nu,CUR.tau), c=pnorm(z)*100;
+    const z=shashZ(v,mu+calOf(CUR.marker),sg*calSg(CUR.marker),CUR.nu,CUR.tau), c=pnorm(z)*100;
     s.z=z; s.centile=c; s.inRange=inRange;
     return `<tr><td>${s.line}</td><td>${s.age}</td><td>${s.sex==="f"?"F":"M"}</td>`+
       `<td>${s.value}</td><td>${inRange?z.toFixed(2):"–"}</td><td>${inRange?c.toFixed(1):"–"}</td>`+
@@ -913,7 +696,7 @@ document.getElementById("clear").onclick=()=>{document.getElementById("input").v
 
 async function loadNorm(){
   if(NORM) return NORM;
-  const txt=await (await fetch(DATA+"norm_params.csv")).text();
+  const txt=await (await fetch(DATA+"norm_params.csv",{cache:"no-cache"})).text();
   const lines=txt.trim().split(/\r?\n/); const head=lines[0].split(",");
   const iM=head.indexOf("marker"), iA=head.indexOf("mean"), iS=head.indexOf("std");
   NORM={};
@@ -924,7 +707,7 @@ async function loadNorm(){
 async function loadBundle(setStatus){
   if(BUNDLE) return BUNDLE;
   setStatus("Loading model parameters (once per session)…");
-  BUNDLE=await (await fetch(DATA+"profile_bundle.json")).json();
+  BUNDLE=await (await fetch(DATA+"profile_bundle.json",{cache:"no-cache"})).json();
   return BUNDLE;
 }
 function paramsAt(rec, age, sex){
@@ -946,7 +729,6 @@ async function runProfile(file){
   let head=lines[0].split(/[,;\t]/).map(x=>x.trim().toLowerCase());
   let iM=head.indexOf("marker"), iV=head.indexOf("value"), start=1;
   if(iM<0||iV<0){iM=0;iV=1;start=0;}                       // sans en-tête : 2 colonnes
-  const QCV=userQC();
   const res=[], unknown=[], noConst=[], outOfRange=[];
   PROFILE={}; COHORT=null;
   document.getElementById("co-wrap").style.display="none";
@@ -957,17 +739,16 @@ async function runProfile(file){
     const marker=c[iM], raw=parseFloat(c[iV]);
     if(!marker||!isFinite(raw)) continue;
     PROFILE[marker]=raw;                 // garde tout, y compris le regional
-    const {rec, adj}=recFor(B, marker, QCV);
+    const rec=B[marker];
     if(!rec){unknown.push(marker);continue;}
     const np=NORM[marker];
     if(!np){noConst.push(marker);continue;}
     if(age<rec.a0||age>rec.a1){outOfRange.push(marker);continue;}
     const {mu,sigma}=paramsAt(rec,age,sex);
-    const sh=qcShift(rec,QCV);
     const v=(raw-np.mean)/np.std;
     const off=calOf(marker);
-    const z=shashZ(v,mu+off+sh.dmu,sigma*sh.fsg,rec.nu,rec.tau);
-    res.push({marker,raw,z,centile:pnorm(z)*100,cal:off,adj});
+    const z=shashZ(v,mu+off,sigma*calSg(marker),rec.nu,rec.tau);
+    res.push({marker,raw,z,centile:pnorm(z)*100,cal:off});
   }
   if(!res.length){st('<span class="flag">No usable measure in this file.</span>');
     document.getElementById("p-out").innerHTML="";return;}
@@ -978,10 +759,8 @@ async function runProfile(file){
      `(expected in a typical subject: ${(res.length*0.0455).toFixed(0)}).`+
      (unknown.length?` ${unknown.length} unknown measure(s).`:"")+
      (noConst.length?` ${noConst.length} without constants.`:"")+
-     (outOfRange.length?` ${outOfRange.length} outside the age range.`:"")+
-     (res.some(r=>r.adj)
-        ? ` Quality-adjusted models used (${res.filter(r=>r.adj).length}).`
-        : " Quality field empty: unadjusted models used."));
+     (outOfRange.length?` ${outOfRange.length} outside the age range.`:"")
+  );
   const rows=res.slice(0,25).map(r=>`<tr><td>${r.marker}</td><td>${r.raw}</td>`+
      `<td>${r.z.toFixed(2)}</td><td>${r.centile.toFixed(1)}</td></tr>`).join("");
   document.getElementById("p-out").innerHTML=
@@ -990,8 +769,8 @@ async function runProfile(file){
     `<p class="sub" style="font-size:12px;margin-top:8px">25 largest deviations out of ${res.length}.</p>`+
     `<button id="p-dl">Download full profile (CSV)</button>`;
   document.getElementById("p-dl").onclick=()=>{
-    const csv="marker,value,z,centile,calibration_offset,quality_adjusted\n"+res.map(r=>
-      `${r.marker},${r.raw},${r.z.toFixed(4)},${r.centile.toFixed(2)},${r.cal.toFixed(4)},${r.adj?1:0}`).join("\n");
+    const csv="marker,value,z,centile,calibration_offset\n"+res.map(r=>
+      `${r.marker},${r.raw},${r.z.toFixed(4)},${r.centile.toFixed(2)},${r.cal.toFixed(4)}`).join("\n");
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
     a.download="deeg_profile.csv"; a.click(); URL.revokeObjectURL(a.href);
@@ -1013,144 +792,66 @@ function calOf(marker){
   const c = CAL[marker];
   return c ? c.offset : 0;
 }
+function calSg(marker){
+  const c = CAL[marker];
+  return c ? c.fsg : 1;
+}
 
 async function runCalibration(file){
   const st = t => document.getElementById("c-status").innerHTML = t;
   await loadNorm();
-  const B = (await loadBundle(st)).markers;
-  const txt = await file.text();
-  const lines = txt.trim().split(/\r?\n/).filter(Boolean);
-  let head = lines[0].split(/[,;\t]/).map(x => x.trim().toLowerCase());
-  let iM = head.indexOf("marker"), iV = head.indexOf("value"),
-      iA = head.indexOf("age"),    iS = head.indexOf("sex"), start = 1;
-  if(iM < 0 || iV < 0 || iA < 0 || iS < 0){ iM = 0; iV = 1; iA = 2; iS = 3; start = 0; }
-
-  const acc = {}, unknown = new Set(), skipped = [];
-  for(let k = start; k < lines.length; k++){
-    const c = lines[k].split(/[,;\t]/).map(x => x.trim());
-    const marker = c[iM], raw = parseFloat(c[iV]), age = parseFloat(c[iA]);
-    const sex = (c[iS] || "").toLowerCase().startsWith("f") ? "f" : "m";
-    if(!marker || !isFinite(raw) || !isFinite(age)) continue;
-    const rec = B[marker], np = NORM[marker];
-    if(!rec){ unknown.add(marker); continue; }
-    if(!np || age < rec.a0 || age > rec.a1) continue;
-    const {mu, sigma} = paramsAt(rec, age, sex);
-    const v = (raw - np.mean) / np.std;
-    // ecart a la MEDIANE predite, pas a mu : sous SHASHo2 avec nu non nul les
-    // deux different de sigma*tau*sinh(nu/tau), et prendre mu biaisait
-    // l'offset de pres de 0.3 SD sur des controles parfaitement normatifs
-    const md = shashQ(0.5, mu, sigma, rec.nu, rec.tau);
-    (acc[marker] = acc[marker] || {d: [], sg: [], sd: rec.site_sd || 0}).d.push(v - md);
-    acc[marker].sg.push(sigma);
+  const lines = (await file.text()).trim().split(/\r?\n/).filter(Boolean);
+  const sep = (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length ? ";" : ",";
+  const hdr = splitCSV(lines[0], sep).map(x => x.trim());
+  const low = hdr.map(x => x.toLowerCase());
+  const iA = low.indexOf("age"), iS = low.indexOf("sex"), iF = low.indexOf("female_bin");
+  if(iA < 0){ st('<span class="flag">Expected columns <code>age</code>, <code>sex</code>, then one column per measure.</span>'); return; }
+  const n = lines.length - 1;
+  const cols = {}; let unknown = 0;
+  hdr.forEach((h, i) => { if(i === iA || i === iS || i === iF) return;
+    if(NORM[h]) cols[h] = new Float32Array(n).fill(NaN); else unknown++; });
+  const age = new Float32Array(n), sexF = new Uint8Array(n);
+  for(let r = 0; r < n; r++){
+    const c = splitCSV(lines[r + 1], sep);
+    age[r] = parseFloat(c[iA]);
+    sexF[r] = iS >= 0 ? (/^(f|1)/i.test((c[iS] || "").trim()) ? 1 : 0) : (iF >= 0 ? (parseFloat(c[iF]) ? 1 : 0) : 0);
+    hdr.forEach((h, i) => { if(cols[h]) cols[h][r] = parseFloat(c[i]); });
   }
-
+  deriveMeans(cols, n);
+  if(!Object.keys(cols).length){
+    st('<span class="flag">No column matched a measure name.</span> See the list of available measures.'); return; }
   CAL = {};
-  const rows = [];
-  for(const [marker, a] of Object.entries(acc)){
-    const n = a.d.length;
-    if(n < CAL_MIN){ skipped.push(`${marker} (${n})`); continue; }
-    if(!(a.sd > 0)){ skipped.push(`${marker} (no site variance)`); continue; }
-    // mediane et non moyenne : la distribution est asymetrique par construction
-    const mean = medianOf(a.d);
-    const sbar = a.sg.reduce((x, y) => x + y, 0) / n;
-    const k = n / (n + (sbar / a.sd) ** 2);
-    CAL[marker] = {offset: k * mean, n, mean, k, sd: a.sd};
-    rows.push({marker, n, mean, k, offset: k * mean, sd: a.sd});
-  }
-
-  if(!rows.length){
-    st('<span class="flag">No measure had enough usable controls '
-       + `(minimum ${CAL_MIN} per measure).</span>`);
-    document.getElementById("c-out").innerHTML = "";
-    render(); return;
-  }
-  showCalibration(rows, st, unknown.size, skipped);
-  render();
+  await calibrateOn({cols, age, sexF}, Array.from({length: n}, (_, i) => i), st, unknown);
 }
 
 /* Affiche le resultat d'une calibration, quelle qu'en soit la source. */
 function showCalibration(rows, st, nUnknown, skipped){
-  rows.sort((a, b) => Math.abs(b.offset) - Math.abs(a.offset));
+  rows.sort((a, b) => Math.abs(b.da) - Math.abs(a.da));
   const unknown = {size: nUnknown || 0};
   const nTot = rows.reduce((x, r) => Math.max(x, r.n), 0);
   st(`Calibrated <b>${rows.length}</b> measures on up to <b>${nTot}</b> controls. `
-     + `Curves and scores now use your site's estimated offset.`
-     + (nTot < 100 ? ' <span class="flag">Below the 100 controls recommended for a stable estimate.</span>' : "")
+     + `The curves are now adjusted to your site.`
      + (unknown.size ? ` ${unknown.size} unknown measure(s).` : "")
      + (skipped.length ? ` Skipped: ${skipped.slice(0, 3).join(", ")}${skipped.length > 3 ? "…" : ""}.` : ""));
   document.getElementById("c-out").innerHTML =
-    `<table><thead><tr><th>Measure</th><th>n</th><th>Median shift</th>`
-    + `<th>Shrinkage</th><th>Applied offset</th></tr></thead><tbody>`
-    + rows.map(r => `<tr><td>${r.marker}</td><td>${r.n}</td>`
-        + `<td>${r.mean.toFixed(3)}</td><td>${r.k.toFixed(2)}</td>`
-        + `<td>${r.offset.toFixed(3)}</td></tr>`).join("")
+    `<table><thead><tr><th>Measure</th><th>n</th><th>Level shift</th>`
+    + `<th>Spread shift</th></tr></thead><tbody>`
+    + rows.slice(0, 40).map(r => `<tr><td>${r.marker}</td><td>${r.n}</td>`
+        + `<td>${r.da.toFixed(3)}</td><td>${r.withSg ? r.db.toFixed(3) : "–"}</td></tr>`).join("")
     + `</tbody></table><p class="sub" style="font-size:12px;margin-top:8px">`
-    + `Values in standard deviations of the control distribution. Shrinkage is the weight `
-    + `given to your controls: it approaches 1 with a large sample and 0 with a few.</p>`;
+    + (rows.length > 40 ? `The 40 largest shifts of ${rows.length}. ` : "")
+    + `Shifts are in standard deviations of the control distribution, shrunk toward the average `
+    + `site by the spread of the training sites. A dash means the model stores no site spread `
+    + `for the spread, so only the level is shifted.</p>`;
   render();
   if(typeof BO_SEEN !== "undefined" && BO_SEEN) drawOwnMap();
 }
 
-document.getElementById("c-file").onchange = e => {
-  if(e.target.files[0]) runCalibration(e.target.files[0]);
-};
 document.getElementById("c-clear").onclick = () => {
   CAL = {};
-  document.getElementById("c-file").value = "";
   document.getElementById("c-out").innerHTML = "";
   document.getElementById("c-status").innerHTML = "Calibration cleared; curves are back to the average site.";
   render();
-};
-
-/* ---- brain maps -------------------------------------------------------- */
-const BM_LAB = {periodic:"Periodic power", connectivity:"Connectivity",
-                entropy:"Entropy", aperiodic:"Aperiodic"};
-let BM_GROUP = "idiopathic", BM_SEEN = false;
-
-function updateBrainMap(){
-  const feat = document.getElementById("bm-feat").value;
-  const img = document.getElementById("bm-img"), empty = document.getElementById("bm-empty");
-  img.style.display = "block"; empty.style.display = "none";
-  img.onerror = () => { img.style.display = "none"; empty.style.display = "block"; };
-  img.onload  = () => { img.style.display = img.naturalWidth > 1 ? "block" : "none";
-                        empty.style.display = img.naturalWidth > 1 ? "none" : "block"; };
-  img.src = "static/images/brainmaps/" + BM_GROUP + "_" + feat + ".png";
-  img.alt = "Brain map: " + BM_GROUP + " — " + BM_LAB[feat];
-  document.getElementById("bm-cap").textContent =
-    (BM_GROUP === "idiopathic" ? "Idiopathic conditions" : "Genetic conditions") + " — " + BM_LAB[feat];
-}
-function setBrainGroup(g){
-  BM_GROUP = g;
-  document.getElementById("bm-idio").classList.toggle("on", g === "idiopathic");
-  document.getElementById("bm-gen").classList.toggle("on", g === "genetic");
-  updateBrainMap();
-}
-document.getElementById("bm-idio").onclick = () => setBrainGroup("idiopathic");
-document.getElementById("bm-gen").onclick  = () => setBrainGroup("genetic");
-document.getElementById("bm-feat").onchange = updateBrainMap;
-
-/* ---- figure publiee, en regard de la trajectoire modelisee ------------- */
-const RAWDIR = "static/images/trajectories/";
-let RAW_SUB = "model";
-
-function updateRawFigure(){
-  if(!CUR) return;
-  const img = document.getElementById("ct-img"), empty = document.getElementById("ct-empty");
-  img.style.display = "block"; empty.style.display = "none";
-  img.onerror = () => { img.style.display = "none"; empty.style.display = "block"; };
-  img.onload  = () => { img.style.display = "block"; empty.style.display = "none"; };
-  img.src = RAWDIR + CUR.marker + ".png";
-  img.alt = "Observed data and trajectory for " + CUR.marker;
-}
-
-document.getElementById("ct-tabs").onclick = e => {
-  const b = e.target.closest("button[data-sub]");
-  if(!b) return;
-  RAW_SUB = b.dataset.sub;
-  document.querySelectorAll("#ct-tabs button").forEach(x => x.classList.toggle("on", x === b));
-  document.getElementById("ct-model").hidden = RAW_SUB !== "model";
-  document.getElementById("ct-raw").hidden   = RAW_SUB !== "raw";
-  if(RAW_SUB === "raw") updateRawFigure(); else render();
 };
 
 
@@ -1274,7 +975,7 @@ async function loadCohort(file){
   await loadNorm();
   st("Reading…");
   const rd = file.stream().pipeThrough(new TextDecoderStream()).getReader();
-  let buf = "", head = null, iAge = -1, iSex = -1, iFem = -1, iQC = -1;
+  let buf = "", head = null, iAge = -1, iSex = -1, iFem = -1;
   let marks = [], groups = [], acc = null, n = 0, sep = ",";
   let pend = [], decided = false, want = [], tmp = [];
   let iOf = {};   // index de colonne -> rang dans want
@@ -1289,10 +990,9 @@ async function loadCohort(file){
         if(l === "age") iAge = i;
         else if(l === "sex") iSex = i;
         else if(l === "female_bin" || l === "female") iFem = i;
-        else if(l === "ratio_ch_good") iQC = i;
         else if(NORM[h]) marks.push([h, i]);
       });
-      acc = {age: [], sex: [], qc: [], g: {}, v: {}};
+      acc = {age: [], sex: [], g: {}, v: {}};
       marks.forEach(([m]) => acc.v[m] = []);
       return;
     }
@@ -1314,7 +1014,7 @@ async function loadCohort(file){
   const flush = () => {
     const rows = pend.map(l => splitCSV(l, sep));
     head.forEach((h, i) => {
-      if(i === iAge || i === iSex || i === iFem || i === iQC || NORM[h]) return;
+      if(i === iAge || i === iSex || i === iFem || NORM[h]) return;
       let seen = 0;
       for(const c of rows){
         const raw = (c[i] || "").trim();
@@ -1327,7 +1027,7 @@ async function loadCohort(file){
     // on ne lira plus que les colonnes utiles : sur un fichier a 7000 colonnes
     // cela evite de materialiser des milliers de chaines par ligne
     const set = new Set();
-    [iAge, iSex, iFem, iQC].forEach(k => { if(k >= 0) set.add(k); });
+    [iAge, iSex, iFem].forEach(k => { if(k >= 0) set.add(k); });
     groups.forEach(([, k]) => set.add(k));
     marks.forEach(([, k]) => set.add(k));
     want = [...set].sort((a, b) => a - b);
@@ -1342,7 +1042,6 @@ async function loadCohort(file){
     acc.age.push(parseFloat(at(iAge)));
     acc.sex.push(iSex >= 0 ? ((at(iSex) || "").trim().toLowerCase().startsWith("f") ? 1 : 0)
                            : (iFem >= 0 ? (parseFloat(at(iFem)) ? 1 : 0) : 0));
-    acc.qc.push(iQC >= 0 ? parseFloat(at(iQC)) : NaN);
     groups.forEach(([h, k]) => acc.g[h].push(asBool(at(k) || "false") ? 1 : 0));
     marks.forEach(([m, k]) => acc.v[m].push(parseFloat(at(k))));
     n++;
@@ -1380,7 +1079,7 @@ async function loadCohort(file){
                             else if(c) tiny++; });
   const order = Object.keys(G).sort((a, b) => G[b].n - G[a].n);
   COHORT = {n, age: Float32Array.from(acc.age), sexF: Uint8Array.from(acc.sex),
-            qc: Float32Array.from(acc.qc), cols, groups: G, order,
+            cols, groups: G, order,
             hasSex: iSex >= 0 || iFem >= 0};
 
   PROFILE = null;
@@ -1391,7 +1090,8 @@ async function loadCohort(file){
   document.getElementById("co-wrap").style.display = "";
   const cg = document.getElementById("c-group");
   if(cg){
-    cg.innerHTML = order.map(g => `<option value="${g}">${g} (${G[g].n})</option>`).join("");
+    cg.innerHTML = '<option value="">Choose the controls…</option>'
+      + order.map(g => `<option value="${g}">${g} (${G[g].n})</option>`).join("");
     // pre-selectionne le groupe qui ressemble a des controles
     const ctl = order.find(g => /no diagnosis|control|typical|healthy/i.test(g));
     // ouvre le bloc quand le fichier contient de quoi calibrer, sinon
@@ -1419,6 +1119,8 @@ async function loadCohort(file){
   cohortLegend();
   render();
   if(typeof BO_SEEN !== "undefined" && BO_SEEN) drawOwnMap();
+  document.getElementById("co-dl").style.display = "";
+  if(REF_OWN && cg && cg.value) calibrateOnCohort();
 }
 
 /* groupe affiche pour chaque sujet : le plus grand de ceux qui sont vrais */
@@ -1445,17 +1147,13 @@ function cohortLegend(){
 function cohortZ(marker, rec, idx){
   const v = COHORT.cols[marker];
   if(!v) return null;
-  const qcOn = rec.qc_ref !== undefined;
   const out = new Float64Array(idx.length).fill(NaN);
   for(let k = 0; k < idx.length; k++){
     const i = idx[k], raw = v[i], age = COHORT.age[i];
     if(!isFinite(raw) || !isFinite(age) || age < rec.a0 || age > rec.a1) continue;
     const {mu, sigma} = paramsAt(rec, age, COHORT.sexF[i] ? "f" : "m");
-    let dmu = 0, fsg = 1;
-    if(qcOn && isFinite(COHORT.qc[i])){ const d = COHORT.qc[i] - rec.qc_ref;
-      dmu = (rec.qc_coef_mu || 0) * d; fsg = Math.exp((rec.qc_coef_sigma || 0) * d); }
     const y = (raw - rec.mean) / rec.std;
-    out[k] = shashZ(y, mu + calOf(marker) + dmu, sigma * fsg, rec.nu, rec.tau);
+    out[k] = shashZ(y, mu + calOf(marker), sigma * calSg(marker), rec.nu, rec.tau);
   }
   return out;
 }
@@ -1489,11 +1187,9 @@ async function loadDataFile(f){
   const wide = cols.includes("age") && cols.length > 4;
   const pair = cols.length <= 3 || (cols.includes("marker") && cols.includes("value"));
   if(wide && !pair) return loadCohort(f);
-  if(pair) return runProfile(f);
   document.getElementById("p-status").innerHTML =
-    '<span class="flag">Cannot tell what this file is.</span> A profile has a '
-    + '<code>marker</code> and a <code>value</code> column; a cohort has an <code>age</code> column '
-    + 'and one column per measure.';
+    '<span class="flag">Cannot read this file.</span> Expected one row per subject: '
+    + '<code>age</code>, <code>sex</code>, then one column per measure.';
 }
 document.getElementById("p-file").onchange = e => {
   const f = e.target.files[0]; if(f) loadDataFile(f);
@@ -1504,6 +1200,7 @@ document.getElementById("co-clear").onclick = () => {
   document.getElementById("co-status").innerHTML = "";
   document.getElementById("co-legend").innerHTML = "";
   document.getElementById("co-wrap").style.display = "none";
+  document.getElementById("co-dl").style.display = "none";
   document.getElementById("c-cohort").style.display = "none";
   const w = document.getElementById("bo-gwrap"); if(w) w.style.display = "none";
   PROFILE = null;
@@ -1537,15 +1234,14 @@ function mapFam(){
 }
 
 /* Ecarts moyens d'un groupe pour une famille, avec test et q-valeurs. */
-async function groupRows(fam, idx, useQC){
+async function groupRows(fam, idx){
   let B;
   try { B = await loadFamily(fam); } catch(e){ return null; }
   const rows = []; let noCol = 0, noModel = 0;
   for(const region of RIDX.regions){
     const marker = markerOf(fam, region);
     if(!COHORT.cols[marker]){ noCol++; continue; }
-    const qk = region + "_qc";
-    const rec = (useQC && B[qk]) ? B[qk] : (B[region] || B[qk]);
+    const rec = B[region];
     if(!rec || rec.mean === undefined){ noModel++; continue; }
     const z = cohortZ(marker, rec, idx);
     const v = Array.prototype.filter.call(z, x => isFinite(x));
@@ -1610,7 +1306,6 @@ async function drawGroupMap(){
   const idx = []; for(let i = 0; i < COHORT.n; i++) if(!flag || flag[i]) idx.push(i);
   const label = (grp && grp !== "*") ? grp : "All subjects";
 
-  const useQC = Array.prototype.some.call(COHORT.qc, v => isFinite(v));
   const grid = document.getElementById("bo-grid");
   const single = document.getElementById("bo-svg");
 
@@ -1637,7 +1332,7 @@ async function drawGroupMap(){
       const gi = []; for(let i = 0; i < COHORT.n; i++) if(!gf || gf[i]) gi.push(i);
       for(const bd of bands){
         const f2 = multiBand ? `${type}_${bd}` : fam;
-        const r = await groupRows(f2, gi, useQC);
+        const r = await groupRows(f2, gi);
         if(r && r.rows.length) cells.push({group: g, band: bd, n: gi.length, rows: r.rows});
       }
     }
@@ -1674,7 +1369,6 @@ async function drawGroupMap(){
        + (multiGroup ? `<b>${ng}</b> group(s)` : `<b>${label}</b>, n = <b>${idx.length}</b>`)
        + (multiBand ? ` × <b>${nb}</b> band(s) present in the file` : "")
        + `. Mean z against the normative model, <b>${tot}</b> region cells below q = 0.05 after FDR. `
-       + (useQC ? "Quality-adjusted models used. " : "No quality column: unadjusted models used. ")
        + `Shared scale. FDR is applied within each map.`
        + (dropped ? ` <span class="flag">${dropped} smaller group(s) not shown.</span>` : ""));
 
@@ -1708,8 +1402,7 @@ async function drawGroupMap(){
   for(const region of RIDX.regions){
     const marker = markerOf(fam, region);
     if(!COHORT.cols[marker]){ noCol++; continue; }
-    const qk = region + "_qc";
-    const rec = (useQC && B[qk]) ? B[qk] : (B[region] || B[qk]);
+    const rec = B[region];
     if(!rec || rec.mean === undefined){ noModel++; continue; }
     const z = cohortZ(marker, rec, idx);
     const v = Array.prototype.filter.call(z, x => isFinite(x));
@@ -1747,7 +1440,6 @@ async function drawGroupMap(){
   const nsig = rows.filter(r => r.q < 0.05).length;
   st(`<b>${label}</b>, n = <b>${idx.length}</b>. Mean z against the normative model over `
      + `<b>${rows.length}</b> regions, <b>${nsig}</b> of them below q = 0.05 after FDR. `
-     + (useQC ? "Quality-adjusted models used. " : "No quality column: unadjusted models used. ")
      + (noCol ? `${noCol} region(s) absent from the file. ` : "")
      + (noModel ? `${noModel} without a model. ` : "")
      + (noShape ? `${noShape} region(s) have no shape in the atlas and are not drawn. ` : ""));
@@ -1772,6 +1464,51 @@ async function drawGroupMap(){
    la version par fichier : ecart moyen au mu predit, retreci par
    k = n/(n + (sigma/sd_site)^2). Si ce groupe a servi a ajuster les modeles,
    l'offset ressort proche de zero, ce qui est le controle negatif attendu. */
+/* z-scores de chaque sujet du fichier, pour toutes les mesures reconnues, avec la
+   calibration en cours si elle est active. */
+async function downloadCohortZ(){
+  if(!COHORT) return;
+  const btn = document.getElementById("co-dlbtn"), lab = btn.textContent;
+  btn.disabled = true; btn.textContent = "Computing…";
+  try {
+    await loadNorm();
+    const B = (await loadBundle(() => {})).markers;
+    await loadIndex().catch(() => {});
+    const fams = new Set();
+    for(const m of Object.keys(COHORT.cols)){
+      if(!isRegional(m)) continue;
+      const f = famOfMarker(m);
+      if(f && RIDX && RIDX.families[f]) fams.add(f);
+    }
+    for(const f of fams) await loadFamily(f).catch(() => {});
+    const idx = Array.from({length: COHORT.n}, (_, i) => i);
+    const names = [], zs = [];
+    for(const marker of Object.keys(COHORT.cols)){
+      let rec = null;
+      if(isRegional(marker)){
+        const F = RFAM[famOfMarker(marker)], key = regionOfMarker(marker);
+        if(F) rec = F[key];
+      } else rec = B[marker];
+      if(!rec || rec.mean === undefined) continue;
+      names.push(marker + "_zscore"); zs.push(cohortZ(marker, rec, idx));
+    }
+    if(!names.length){ btn.textContent = "No measure with a model"; return; }
+    const gnames = COHORT.order;
+    const head = ["row", "age", "sex", ...gnames, ...names].join(",");
+    const lines = [head];
+    for(let i = 0; i < COHORT.n; i++){
+      const row = [i + 1, COHORT.age[i], COHORT.sexF[i] ? "F" : "M"];
+      gnames.forEach(g => row.push(COHORT.groups[g].flag[i] ? "true" : "false"));
+      zs.forEach(z => row.push(isFinite(z[i]) ? z[i].toFixed(4) : ""));
+      lines.push(row.join(","));
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"}));
+    a.download = "deeg_zscores.csv"; a.click(); URL.revokeObjectURL(a.href);
+  } finally { btn.disabled = false; if(btn.textContent === "Computing…") btn.textContent = lab; }
+}
+document.getElementById("co-dlbtn").onclick = downloadCohortZ;
+
 async function calibrateOnCohort(){
   const st = t => document.getElementById("c-status").innerHTML = t;
   if(!COHORT){ st("Load a cohort file first."); return; }
@@ -1780,13 +1517,18 @@ async function calibrateOnCohort(){
   const flag = COHORT.groups[grp].flag;
   const idx = []; for(let i = 0; i < COHORT.n; i++) if(flag[i]) idx.push(i);
   if(idx.length < CAL_MIN){ st(`<span class="flag">Only ${idx.length} subject(s) in that group.</span>`); return; }
+  return calibrateOn(COHORT, idx, st, 0);
+}
 
+/* Calibre sur les sujets idx de D = {cols, age, sexF} : mesures du cerveau entier
+   ou regionales. */
+async function calibrateOn(D, idx, st, nUnknown){
   await loadNorm();
   st("Collecting the models these measures need…");
   const B = (await loadBundle(st)).markers;
   await loadIndex().catch(() => {});
   const fams = new Set();
-  for(const m of Object.keys(COHORT.cols)){
+  for(const m of Object.keys(D.cols)){
     if(!isRegional(m)) continue;
     const f = famOfMarker(m);
     if(f && RIDX && RIDX.families[f]) fams.add(f);
@@ -1796,42 +1538,34 @@ async function calibrateOnCohort(){
     st(`Loading regional parameters… ${++done}/${fams.size}`); }
 
   const rows = [], skipped = [];
-  for(const marker of Object.keys(COHORT.cols)){
+  for(const marker of Object.keys(D.cols)){
     let rec = null;
     if(isRegional(marker)){
       const f = famOfMarker(marker), key = regionOfMarker(marker);
       const F = RFAM[f];
-      if(F) rec = F[key] || F[key + "_qc"];
+      if(F) rec = F[key];
     } else {
-      rec = B[marker] || B[marker + "_qc"];
+      rec = B[marker];
     }
     if(!rec || rec.mean === undefined) continue;
     if(!(rec.site_sd > 0)){ skipped.push(`${marker} (no site variance)`); continue; }
-    const d = [], sg = [];
+    const y = [], mu = [], sg = [];
     for(const i of idx){
-      const raw = COHORT.cols[marker][i], age = COHORT.age[i];
+      const raw = D.cols[marker][i], age = D.age[i];
       if(!isFinite(raw) || !isFinite(age) || age < rec.a0 || age > rec.a1) continue;
-      const q = rec.qc_ref !== undefined && isFinite(COHORT.qc[i])
-        ? {dmu: (rec.qc_coef_mu || 0) * (COHORT.qc[i] - rec.qc_ref),
-           fsg: Math.exp((rec.qc_coef_sigma || 0) * (COHORT.qc[i] - rec.qc_ref))}
-        : {dmu: 0, fsg: 1};
-      const {mu, sigma} = paramsAt(rec, age, COHORT.sexF[i] ? "f" : "m");
-      const m0 = mu + q.dmu, s0 = sigma * q.fsg;
-      d.push((raw - rec.mean) / rec.std - shashQ(0.5, m0, s0, rec.nu, rec.tau));
-      sg.push(s0);
+      const p = paramsAt(rec, age, D.sexF[i] ? "f" : "m");
+      y.push((raw - rec.mean) / rec.std); mu.push(p.mu); sg.push(p.sigma);
     }
-    if(d.length < CAL_MIN){ skipped.push(`${marker} (${d.length})`); continue; }
-    const mean = medianOf(d);
-    const sbar = sg.reduce((x, y) => x + y, 0) / sg.length;
-    const k = d.length / (d.length + (sbar / rec.site_sd) ** 2);
-    CAL[marker] = {offset: k * mean, n: d.length, mean, k, sd: rec.site_sd};
-    rows.push({marker, n: d.length, mean, k, offset: k * mean, sd: rec.site_sd});
+    if(y.length < CAL_MIN){ skipped.push(`${marker} (${y.length})`); continue; }
+    const f = fitSite(y, mu, sg, rec.nu, rec.tau, rec.site_sd, rec.site_sd_sigma || 0);
+    CAL[marker] = {offset: f.a, fsg: Math.exp(f.b), n: y.length};
+    rows.push({marker, n: y.length, da: f.a, db: f.b, withSg: f.withSg});
   }
   if(!rows.length){
     st('<span class="flag">No measure could be calibrated on that group.</span>');
     document.getElementById("c-out").innerHTML = ""; return;
   }
-  showCalibration(rows, st, 0, skipped);
+  showCalibration(rows, st, nUnknown || 0, skipped);
   render();
   if(typeof BO_SEEN !== "undefined" && BO_SEEN) drawOwnMap();
 }
@@ -1851,7 +1585,7 @@ function regionOfMarker(m){
   return h < 0 ? null : p.slice(0, h + 1).join("_");
 }
 
-document.getElementById("c-run").onclick = calibrateOnCohort;
+document.getElementById("c-group").onchange = calibrateOnCohort;
 
 /* ---- carte cerebrale construite a partir des donnees deposees ---------- */
 const RDIR = DATA + "regional/";
@@ -1896,12 +1630,12 @@ function legendGradient(lim){
 
 async function loadIndex(){
   if(RIDX) return RIDX;
-  RIDX = await (await fetch(RDIR + "index.json")).json();
+  RIDX = await (await fetch(RDIR + "index.json",{cache:"no-cache"})).json();
   return RIDX;
 }
 async function loadFamily(fam){
   if(RFAM[fam]) return RFAM[fam];
-  const r = await fetch(RDIR + fam + ".json");
+  const r = await fetch(RDIR + fam + ".json",{cache:"no-cache"});
   if(!r.ok) throw new Error("bundle absent : " + fam);
   RFAM[fam] = (await r.json()).markers;
   return RFAM[fam];
@@ -1922,6 +1656,7 @@ async function initOwnMap(){
     return BANDS_R.includes(f.slice(i + 1)) ? f.slice(0, i) : f;
   }))].sort();
   sel.innerHTML = types.map(t => `<option value="${t}">${LABEL[t] || t}</option>`).join("");
+  if(types.includes("periodic")) sel.value = "periodic";
   drawMapBands();
   document.getElementById("bo-svg").innerHTML = await loadAtlas();
   ["bo-lim","bo-group","bo-band"].forEach(id => { const e = document.getElementById(id);
@@ -1945,7 +1680,7 @@ async function drawOwnMap(){
   leg.style.display = "none"; out.innerHTML = "";
 
   if(!PROFILE || !Object.keys(PROFILE).length){
-    st("Drop a profile or a cohort file in the panel on the right."); return; }
+    st("Load your file in the panel on the right."); return; }
   const age = parseFloat(document.getElementById("p-age").value);
   const sex = document.getElementById("p-sex").value;
   if(!isFinite(age)){
@@ -1958,26 +1693,22 @@ async function drawOwnMap(){
   }
   const limSel = document.getElementById("bo-lim").value;
   const lim = limSel === "auto" ? 3 : parseFloat(limSel);
-  const qc  = userQC();
   let B;
   try { B = await loadFamily(fam); }
   catch(e){ st('<span class="flag">No regional models for this measure.</span>'); return; }
 
   const rows = [], drawn = new Set();
-  let noData = 0, noModel = 0, outRange = 0, adj = 0, noShape = 0;
+  let noData = 0, noModel = 0, outRange = 0, noShape = 0;
   for(const region of RIDX.regions){
     const marker = markerOf(fam, region);
     const raw = PROFILE[marker];
     if(raw === undefined){ noData++; continue; }
-    const useQC = qc !== null && B[region + "_qc"];
-    const rec = useQC ? B[region + "_qc"] : B[region];
+    const rec = B[region];
     if(!rec || rec.mean === undefined){ noModel++; continue; }
     if(age < rec.a0 || age > rec.a1){ outRange++; continue; }
-    if(useQC) adj++;
     const {mu, sigma} = paramsAt(rec, age, sex);
-    const sh = qcShift(rec, qc);
     const v  = (raw - rec.mean) / rec.std;
-    const z  = shashZ(v, mu + calOf(marker) + sh.dmu, sigma * sh.fsg, rec.nu, rec.tau);
+    const z  = shashZ(v, mu + calOf(marker), sigma * calSg(marker), rec.nu, rec.tau);
     if(!isFinite(z)) continue;
     rows.push({region, marker, raw, z, centile: pnorm(z) * 100});
     const el = svg.getElementById(region);
@@ -1998,7 +1729,6 @@ async function drawOwnMap(){
   const ext = rows.filter(r => Math.abs(r.z) > 2).length;
   st(`<b>${rows.length}</b> regions placed, <b>${ext}</b> beyond |z| = 2 `
      + `(expected in a typical subject: ${(rows.length * 0.0455).toFixed(0)}). `
-     + (adj ? `Quality-adjusted models used (${adj}). ` : "Quality field empty: unadjusted models used. ")
      + (noData ? `${noData} region(s) absent from your file. ` : "")
      + (noModel ? `${noModel} without a model. ` : "")
      + (outRange ? `${outRange} outside the age range. ` : "")
@@ -2019,33 +1749,111 @@ async function drawOwnMap(){
     + `no model, or no shape in the atlas.</p>`;
 }
 
-document.getElementById("bm-tabs").onclick = e => {
-  const b = e.target.closest("button[data-bm]");
-  if(!b) return;
-  document.querySelectorAll("#bm-tabs button").forEach(x => x.classList.toggle("on", x === b));
-  document.getElementById("bm-paper").hidden = b.dataset.bm !== "paper";
-  document.getElementById("bm-own").hidden   = b.dataset.bm !== "own";
-  if(b.dataset.bm === "own" && !BO_SEEN){ BO_SEEN = true; initOwnMap(); }
-  else if(b.dataset.bm === "own") drawOwnMap();
-};
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if(BO_SEEN) drawOwnMap(); });
+
+/* ---- decalage de site : mu et log(sigma), MAP sous la vraisemblance SHASHo2 ---
+   Courbes d'age et forme (nu, tau) figees. A priori N(0, site_sd^2) sur mu et
+   N(0, site_sd_sigma^2) sur log(sigma) : les ecarts entre sites d'entrainement.
+   Sans ecart de sigma connu (modeles regionaux, ou ecart ~0), sigma est laisse
+   tel quel et seul mu est estime. Meme calcul que tools/recalibrate_site.py. */
+const logcosh = r => { r = Math.abs(r); return r + Math.log1p(Math.exp(-2*r)) - Math.LN2; };
+const shashLL = (y, mu, sg, nu, tau) => {
+  const w = (y - mu) / (sg * tau), r = tau * Math.asinh(w) - nu, z = Math.sinh(r);
+  return -0.5*z*z - 0.9189385332 + logcosh(r) - Math.log(sg) - 0.5*Math.log1p(w*w);
+};
+function nelderMead2(f, x0, step = 0.1){
+  let S = [x0, [x0[0] + step, x0[1]], [x0[0], x0[1] + step]].map(x => ({x, v: f(x)}));
+  for(let it = 0; it < 600; it++){
+    S.sort((a, b) => a.v - b.v);
+    if(Math.abs(S[2].v - S[0].v) < 1e-9 &&
+       Math.hypot(S[2].x[0] - S[0].x[0], S[2].x[1] - S[0].x[1]) < 1e-6) break;
+    const c = [(S[0].x[0] + S[1].x[0]) / 2, (S[0].x[1] + S[1].x[1]) / 2];
+    const at = t => { const x = [c[0] + t * (S[2].x[0] - c[0]), c[1] + t * (S[2].x[1] - c[1])];
+                      return {x, v: f(x)}; };
+    const r = at(-1);
+    if(r.v < S[0].v){ const e = at(-2); S[2] = e.v < r.v ? e : r; }
+    else if(r.v < S[1].v) S[2] = r;
+    else { const k = at(r.v < S[2].v ? -0.5 : 0.5);
+           if(k.v < Math.min(r.v, S[2].v)) S[2] = k;
+           else for(let i = 1; i < 3; i++){
+             const x = [S[0].x[0] + 0.5*(S[i].x[0] - S[0].x[0]), S[0].x[1] + 0.5*(S[i].x[1] - S[0].x[1])];
+             S[i] = {x, v: f(x)}; } }
+  }
+  S.sort((a, b) => a.v - b.v);
+  return S[0].x;
+}
+function fitSite(y, mu, sg, nu, tau, sMu, sSg){
+  const withSg = sSg >= 0.01;
+  const nll = (a, b) => {
+    let v = 0;
+    for(let i = 0; i < y.length; i++) v -= shashLL(y[i], mu[i] + a, sg[i] * Math.exp(b), nu, tau);
+    if(sMu > 0) v += a*a / (2*sMu*sMu);
+    if(withSg) v += b*b / (2*sSg*sSg);
+    return v;
+  };
+  if(withSg){ const [a, b] = nelderMead2(p => nll(p[0], p[1]), [0, 0]); return {a, b, withSg}; }
+  let lo = -2, hi = 2; const g = (Math.sqrt(5) - 1) / 2;       // section doree sur mu seul
+  let x1 = hi - g*(hi - lo), x2 = lo + g*(hi - lo), f1 = nll(x1, 0), f2 = nll(x2, 0);
+  for(let it = 0; it < 40; it++){
+    if(f1 < f2){ hi = x2; x2 = x1; f2 = f1; x1 = hi - g*(hi - lo); f1 = nll(x1, 0); }
+    else       { lo = x1; x1 = x2; f1 = f2; x2 = lo + g*(hi - lo); f2 = nll(x2, 0); }
+  }
+  return {a: (lo + hi) / 2, b: 0, withSg};
+}
+const meanSd = a => { const m = a.reduce((x, y) => x + y, 0) / a.length;
+  return [m, Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1))]; };
+
+/* ---- reference : site moyen ou son propre site --------------------------- */
+let REF_OWN = false;
+function setReference(own){
+  REF_OWN = own;
+  document.getElementById("ref-avg").classList.toggle("on", !own);
+  document.getElementById("ref-site").classList.toggle("on", own);
+  document.getElementById("ref-own").hidden = !own;
+  document.getElementById("ref-note").textContent = own
+    ? "Shifts the curves to match your site, so a site difference is not read as a deviation. Needs controls from your site."
+    : "Average of the training sites. Choose this if you have no controls from your own site.";
+  if(!own && Object.keys(CAL).length) document.getElementById("c-clear").click();
+  const g = document.getElementById("c-group");
+  if(own && COHORT && g && g.value) calibrateOnCohort();
+}
+document.getElementById("ref-avg").onclick  = () => setReference(false);
+document.getElementById("ref-site").onclick = () => setReference(true);
+setReference(false);
 
 document.getElementById("tabs").onclick = e => {
   const b = e.target.closest("button[data-tab]");
   if(!b) return;
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll(".panel").forEach(x => x.hidden = x.id !== "tab-" + b.dataset.tab);
-  if(b.dataset.tab === "charts"){ if(RAW_SUB === "raw") updateRawFigure(); else render(); }
-  if(b.dataset.tab === "maps" && !BM_SEEN){ BM_SEEN = true; updateBrainMap(); }
+  if(b.dataset.tab === "charts") render();
+  if(b.dataset.tab === "maps"){ if(!BO_SEEN){ BO_SEEN = true; initOwnMap(); } else drawOwnMap(); }
 };
 
+/* ---- liste des mesures disponibles --------------------------------------- */
+function fillMeasureList(){
+  const names = MAN.models.filter(m => m.scope === "global" && !/_qc$/.test(m.marker)).map(m => m.marker);
+  let html = `<b>Whole brain (${names.length})</b><br>` + names.map(n => `<code>${n}</code>`).join("<br>");
+  let total = names.length;
+  if(RIDX){
+    const fams = Object.keys(RIDX.families).filter(f => (RIDX.families[f].n || 0) > 0);
+    html += `<br><br><b>By region (${RIDX.regions.length} regions &times; ${fams.length} measures)</b><br>`
+          + `Column name: <code>&lt;region&gt;_&lt;measure&gt;</code><br>`
+          + fams.map(f => `<code>${markerOf(f, "&lt;region&gt;")}</code>`).join("<br>")
+          + `<br><br><b>Regions</b><br>` + RIDX.regions.map(r => `<code>${r}</code>`).join(", ");
+    total += RIDX.regions.length * fams.length;
+  }
+  document.querySelectorAll(".meas-list").forEach(el => el.innerHTML = html);
+  document.querySelectorAll(".meas-n").forEach(el => el.textContent = total);
+}
+
 (async function init(){
-  MAN=await (await fetch(DATA+"manifest.json")).json();
+  MAN=await (await fetch(DATA+"manifest.json",{cache:"no-cache"})).json();
+  fillMeasureList();
   loadNorm();
   try { await loadIndex(); } catch(e){ /* pas de modeles regionaux publies */ }
+  fillMeasureList();
   drawControls();await load();
-  const q=document.getElementById("p-qc");
-  if(q) q.oninput=()=>{clearTimeout(q._t);q._t=setTimeout(load,300);};
 })();
 </script>
 </body>

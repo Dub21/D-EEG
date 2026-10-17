@@ -70,7 +70,11 @@ def smooth_of(o, par, cols):
         names = [str(c) for c in sm.coords[list(sm.coords)[-1]].values]
     except Exception:
         pass
-    iage = next((k for k, n in enumerate(names) if "age" in n), 0)
+    iage = next((k for k, n in enumerate(names) if "age" in n), None)
+    if iage is None:
+        if names:
+            return None        # pas de lisseur d'age (age lineaire) : ne pas prendre l'effet aleatoire pour un lisseur
+        iage = 0
     return arr[:, iage]
 
 

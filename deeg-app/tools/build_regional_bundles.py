@@ -10,6 +10,7 @@ Variables d'environnement :
   OUT   dossier de sortie           (defaut ~/mnt/D-EEG/static/data/normative/regional)
   NAGE  points de grille            (defaut 120)
   NORM  csv marker,mean,std         (optionnel, constantes de standardisation)
+  STATS model_stats.csv             (optionnel, diagnostics de chaque modele)
 """
 import os, json, csv, re, collections
 import numpy as np
@@ -17,6 +18,7 @@ import numpy as np
 SRC  = os.path.expanduser(os.environ.get("SRC", "~/mnt/Desktop/regional_json"))
 OUT  = os.path.expanduser(os.environ.get("OUT", "~/mnt/D-EEG/static/data/normative/regional"))
 NAGE = int(os.environ.get("NAGE", "120"))
+STATS = os.path.expanduser(os.environ["STATS"]) if os.environ.get("STATS") else None
 NORM = os.path.expanduser(os.environ["NORM"]) if os.environ.get("NORM") else None
 
 BANDS = ["delta", "theta", "alpha", "beta", "gamma", "all"]
@@ -54,7 +56,27 @@ def resample(d):
     return rec
 
 
+def load_stats(path):
+    """marker -> diagnostics du modele (Shapiro p, SMSE, MSLL, asymetrie, kurtosis)."""
+    out = {}
+    if not path or not os.path.exists(path):
+        return out
+    for r in csv.DictReader(open(path)):
+        key = r.get("marker") or r.get("") or r.get("Unnamed: 0")
+        if not key:
+            continue
+        def num(k, nd):
+            try:
+                return round(float(r[k]), nd)
+            except (KeyError, TypeError, ValueError):
+                return None
+        out[key] = {"sp": num("Shapiro_p", 4), "smse": num("SMSE", 3), "msll": num("MSLL", 3),
+                    "sk": num("Skewness", 3), "ku": num("Kurtosis", 3)}
+    return out
+
+
 def main():
+    stats = load_stats(STATS)
     norm = {}
     if NORM and os.path.exists(NORM):
         for r in csv.DictReader(open(NORM)):
@@ -82,6 +104,10 @@ def main():
             skipped.append(f)          # fichier vide ou tronque
             continue
         rec = resample(d)
+        rec["nc"] = d.get("n")      # nombre de temoins ; "n" est deja la taille de la grille cote page
+        rec["conv"] = bool(d.get("converged", True))
+        if base in stats:
+            rec.update(stats[base])
         if base in norm:
             rec["mean"], rec["std"] = norm[base]
         fams[fam][key + suffix] = rec

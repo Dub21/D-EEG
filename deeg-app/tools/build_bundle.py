@@ -47,6 +47,9 @@ def main():
         rec = {"a0": round(a0, 4), "a1": round(a1, 4),
                "nu": d["nu"], "tau": d["tau"],
                "site_sd": d.get("site_sd", 0.0)}
+        so = np.asarray(list((d.get("site_offsets_sigma") or {}).values()), float)
+        if len(so) >= 3:
+            rec["site_sd_sigma"] = round(float(so.std(ddof=1)), 5)
         for k in ("qc_ref", "qc_coef_mu", "qc_coef_sigma"):
             if d.get(k) is not None:
                 rec[k] = d[k]
