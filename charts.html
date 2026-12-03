@@ -13,16 +13,6 @@
   --band-outer:#cde2fb; --band-inner:#9ec5f4; --median:#1c5cab;
   --subject:#eb6834; --good:#0ca30c; --warn:#fab219; --critical:#d03b3b;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme: dark;
-    --surface-1:#1a1a19; --page:#0d0d0d;
-    --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
-    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10);
-    --band-outer:#184f95; --band-inner:#256abf; --median:#86b6ef;
-    --subject:#d95926; --critical:#d03b3b;
-  }
-}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);
      font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -1607,7 +1597,7 @@ function famLabel(fam){
 }
 
 /* bleu <-> gris <-> rouge : paire divergente, point neutre gris, jamais d'arc-en-ciel */
-const DARK = () => matchMedia("(prefers-color-scheme: dark)").matches;
+const DARK = () => false;
 const POLES = {
   light: {neg:[42,120,214],  mid:[240,239,236], pos:[227,73,72],  absent:"#e7e6e1"},
   dark:  {neg:[57,135,229],  mid:[56,56,53],    pos:[230,103,103], absent:"#2c2c2a"}
